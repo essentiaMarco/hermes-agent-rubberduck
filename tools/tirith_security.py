@@ -71,7 +71,7 @@ def _load_security_config() -> dict:
         "tirith_enabled": True,
         "tirith_path": "tirith",
         "tirith_timeout": 5,
-        "tirith_fail_open": True,
+        "tirith_fail_open": False,  # secure-by-default: block commands when the scanner is unavailable; set TIRITH_FAIL_OPEN=1 to opt into fail-open
     }
     try:
         from hermes_cli.config import load_config
