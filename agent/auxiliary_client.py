@@ -992,6 +992,13 @@ class _AnthropicCompletionsAdapter:
             elif choice_type in {"auto", "required", "none"}:
                 normalized_tool_choice = choice_type
 
+        # B1: cache the stable prefix (system + recent turns) on auxiliary
+        # Anthropic calls so the prompt isn't re-billed at full input price
+        # every turn — matching the main loop. build_anthropic_kwargs forwards
+        # the cache_control markers into the request.
+        from agent.prompt_caching import apply_anthropic_cache_control
+        messages = apply_anthropic_cache_control(messages)
+
         anthropic_kwargs = build_anthropic_kwargs(
             model=model,
             messages=messages,
