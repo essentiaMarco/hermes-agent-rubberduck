@@ -16,7 +16,7 @@ class _FakeUsage:
 @pytest.fixture
 def restore_anthropic():
     """Save/restore the patched SDK methods + module install flag."""
-    import anthropic
+    anthropic = pytest.importorskip("anthropic")  # optional dep; skip if absent (e.g. CI test env)
     M = anthropic.resources.messages.Messages
     A = anthropic.resources.messages.AsyncMessages
     m_orig, a_orig = M.create, A.create
