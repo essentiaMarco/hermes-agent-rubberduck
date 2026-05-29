@@ -682,6 +682,14 @@ def build_anthropic_client(
             "Install it with: pip install 'anthropic>=0.39.0'"
         )
 
+    # Opt-in diagnostic: when HERMES_USAGE_LOG is set, tee every Anthropic
+    # response's usage block to that JSONL for before/after token-cost
+    # measurement. Off by default; install is idempotent and never raises.
+    _usage_log = os.environ.get("HERMES_USAGE_LOG")
+    if _usage_log:
+        from agent.usage_recorder import install as _install_usage_recorder
+        _install_usage_recorder(_usage_log)
+
     # Callable api_key → Entra ID bearer provider path. Delegated to a
     # helper so the existing static-key code below stays unchanged.
     if callable(api_key) and not isinstance(api_key, str):
